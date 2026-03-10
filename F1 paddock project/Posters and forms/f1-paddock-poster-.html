@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Paddock Information System Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 794px;
+    background: #fff;
+    padding: 24px 28px 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  }
+
+  .poster::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,50,0,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(100,150,220,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── LOGO SPACE ── */
+  .logo-space {
+    width: 100%;
+    height: 70px;
+    margin-bottom: 10px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a2e;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .pbl-badge {
+    background: linear-gradient(135deg, #FF3300, #FF6600);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .row-full { margin-bottom: 10px; }
+
+  /* ── CARDS ── */
+  .card {
+    border-radius: 10px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Abstract */
+  .card-abstract { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border: 2px solid #FF6600; }
+  .card-abstract .section-label { background: #FF6600; }
+  .card-abstract p { font-size: 10.5px; color: #333; line-height: 1.6; }
+  .card-abstract strong { color: #1a1a1a; }
+
+  /* Architecture */
+  .card-arch { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); border: 2px solid #1976D2; }
+  .card-arch .section-label { background: #1565C0; }
+
+  .arch-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 5px;
+    flex-wrap: wrap;
+  }
+  .arch-box {
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px 7px;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    min-width: 62px;
+  }
+  .arch-box .icon { font-size: 16px; display: block; margin-bottom: 1px; }
+  .arch-box.red   { background: linear-gradient(135deg, #D32F2F, #FF5252); color: #fff; }
+  .arch-box.blue  { background: linear-gradient(135deg, #1565C0, #1976D2); color: #fff; }
+  .arch-box.orange { background: linear-gradient(135deg, #E65100, #F57C00); color: #fff; }
+  .arch-box.purple { background: linear-gradient(135deg, #4527A0, #5E35B1); color: #fff; }
+  .arch-arrow { font-size: 13px; color: #555; font-weight: 700; }
+
+  /* CO Divider */
+  .co-divider {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 6px;
+    border-radius: 6px;
+    margin: 8px 0;
+    letter-spacing: 1.5px;
+  }
+
+  /* ── COURSE OUTCOME CARDS ── */
+  .co-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+
+  .co-inner {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tick-list {
+    flex: 1;
+    list-style: none;
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  .tick-list li {
+    margin-bottom: 4px;
+    padding-left: 15px;
+    position: relative;
+  }
+
+  .tick-list li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+    font-weight: 700;
+  }
+
+  .tick-list code {
+    background: rgba(0,0,0,0.05);
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 9px;
+  }
+
+  .screenshot-box {
+    width: 120px;
+    height: 80px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 6px;
+    border: 1px dashed #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #666;
+  }
+
+  /* CO1 */
+  .card-co1 { background: linear-gradient(135deg, #E8F5E9, #F1F8E9); border: 2px solid #4CAF50; }
+  .card-co1 .co-title { background: #388E3C; }
+
+  /* CO2 */
+  .card-co2 { background: linear-gradient(135deg, #FCE4EC, #F8BBD0); border: 2px solid #E91E63; }
+  .card-co2 .co-title { background: #C2185B; }
+
+  /* CO3 */
+  .card-co3 { background: linear-gradient(135deg, #F3E5F5, #EDE7F6); border: 2px solid #7B1FA2; }
+  .card-co3 .co-title { background: #512DA8; }
+
+  /* CO4 */
+  .card-co4 { background: linear-gradient(135deg, #E0F2F1, #B2DFDB); border: 2px solid #00897B; }
+  .card-co4 .co-title { background: #00695C; }
+
+  /* CO5 */
+  .card-co5 { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border: 2px solid #FF6F00; }
+  .card-co5 .co-title { background: #E65100; }
+
+  /* Conclusion */
+  .card-conclusion { background: linear-gradient(135deg, #F0F0F0, #EEEEEE); border: 2px solid #666; }
+  .card-conclusion .section-label { background: #FF6600; }
+  
+  .conclusion-inner {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .conclusion-text {
+    flex: 1;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .conclusion-text strong { color: #1a1a1a; }
+
+  .conclusion-icon {
+    font-size: 48px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+    font-size: 9px;
+  }
+
+  .footer-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ftag {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 8px;
+  }
+
+  .ftag.orange { background: linear-gradient(135deg, #E65100, #F57C00); }
+  .ftag.red { background: linear-gradient(135deg, #D32F2F, #FF5252); }
+  .ftag.blue { background: linear-gradient(135deg, #1565C0, #42A5F5); }
+
+  .student-info {
+    text-align: right;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .student-info .name { font-weight: 700; margin-bottom: 2px; }
+  .student-info .roll { font-size: 8px; color: #666; }
+
+  /* Print & Responsive */
+  @media print {
+    body { background: white; padding: 0; }
+    .poster { box-shadow: none; width: 100%; max-width: 100%; }
+  }
+
+  @media (max-width: 900px) {
+    .poster { width: 100%; }
+    .row-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- BLANK LOGO SPACE -->
+  <div class="logo-space"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="project-title">F1 Paddock Information System Dashboard</div>
+    <div class="pbl-badge">Project Based Learning — FWD</div>
+  </div>
+
+  <!-- ABSTRACT + ARCHITECTURE -->
+  <div class="row-2">
+    <div class="card card-abstract">
+      <div class="section-label">Abstract</div>
+      <p>The <strong>F1 Paddock Information System Dashboard</strong> is a modern, interactive web-based application for Formula 1 enthusiasts and paddock professionals. Built with <strong>HTML5, CSS3, JavaScript, Bootstrap, and Google Fonts</strong>, it provides comprehensive real-time information and analytics. Features include Live Race Countdown, Live Telemetry Simulation, Driver Championship Standings, News Feed, Driver Search, Circuit Tracking with SVG visualization, Season Predictions Tool, and Historic Highlights. Implements responsive design, accessibility (ARIA labels, skip links), dark/light theme toggle, and modular JavaScript architecture.</p>
+    </div>
+
+    <div class="card card-arch">
+      <div class="section-label">System Architecture</div>
+      <div class="arch-diagram">
+        <div class="arch-box blue"><span class="icon">🌐</span>Browser<br>(Client)</div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-box orange"><span class="icon">📄</span>HTML5/CSS3<br>JS App</div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-box red"><span class="icon">🎨</span>Bootstrap<br>Utilities</div>
+      </div>
+      <div class="arch-diagram" style="margin-top:6px;">
+        <div class="arch-box purple"><span class="icon">🔤</span>Google<br>Fonts</div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-box blue"><span class="icon">📊</span>DOM<br>API</div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-box orange"><span class="icon">🎯</span>Interactive<br>Features</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CO DIVIDER -->
+  <div class="co-divider">CO-WISE IMPLEMENTATION</div>
+
+  <!-- CO1 — full width -->
+  <div class="card card-co1 row-full">
+    <div class="co-title">CO1 &nbsp;—&nbsp; Internet Fundamentals, HTML & Introductory CSS</div>
+    <div class="co-inner">
+      <ul class="tick-list">
+        <li>Semantic HTML5: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code></li>
+        <li>Document structure: Proper heading hierarchy (h1–h3), paragraphs, anchor links, form elements</li>
+        <li>CSS syntax: Core selectors (element, class, ID), cascading rules, inheritance, specificity</li>
+        <li>Typography: Google Fonts (Inter, Racing Sans One); font-size, font-weight, letter-spacing</li>
+        <li>Colors & spacing: hex colors (#ff3300), rgba transparency, padding, margin, border styling</li>
+      </ul>
+      <div class="screenshot-box">Dashboard Layout</div>
+    </div>
+  </div>
+
+  <!-- CO2 + CO3 -->
+  <div class="row-2">
+    <div class="card card-co2">
+      <div class="co-title">CO2 &nbsp;—&nbsp; Forms, Semantics & CSS Layouts</div>
+      <div class="co-inner">
+        <ul class="tick-list">
+          <li>Semantic tags: Form inputs (text, select, radio, checkbox, number), table structures</li>
+          <li>Form validation: HTML attributes (required, min, max), accessibility labels</li>
+          <li>CSS Flexbox: Header navigation, panel layouts, alignment utilities</li>
+          <li>CSS Grid: Dashboard grid for multi-panel layout organization</li>
+          <li>Bootstrap utilities: d-flex, gap, justify-content, align-items classes</li>
+          <li>Animations: Pulse effects, smooth transitions, live indicator animations</li>
+          <li>Media queries: Responsive breakpoints, mobile-first design, dark/light theme toggle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-co3">
+      <div class="co-title">CO3 &nbsp;—&nbsp; JavaScript Programming Essentials</div>
+      <div class="co-inner">
+        <ul class="tick-list">
+          <li>ES6+: const/let, arrow functions, template literals, destructuring assignments</li>
+          <li>Functions: Named functions, arrow functions, callback functions for event handlers</li>
+          <li>Objects & arrays: Driver data structures, standings arrays, news objects, array methods</li>
+          <li>Array methods: .filter(), .map(), .reduce(), .find(), .includes(), .sort()</li>
+          <li>Control flow: if/else, loops (for, forEach), switch statements for theme toggle</li>
+          <li>Number literals: Standard decimals for countdown timer, calculations, percentages</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CO4 + CO5 -->
+  <div class="row-2">
+    <div class="card card-co4">
+      <div class="co-title">CO4 &nbsp;—&nbsp; JavaScript Interactivity & DOM</div>
+      <div class="co-inner">
+        <ul class="tick-list">
+          <li>DOM manipulation: getElementById, querySelector, createElement, appendChild, innerHTML</li>
+          <li>Event handling: onclick, onchange, onsubmit, addEventListener for forms & buttons</li>
+          <li>Dynamic updates: Real-time countdown timer updates, live telemetry data rendering</li>
+          <li>classList manipulation: Toggle dark mode, active states, live indicators</li>
+          <li>localStorage: Store theme preferences, prediction data, user selections</li>
+          <li>Async patterns: setInterval (countdown), setTimeout (notifications)</li>
+          <li>Promises: Handle async operations, error handling in data fetching</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-co5">
+      <div class="co-title">CO5 &nbsp;—&nbsp; Advanced Web Dev & Deployment</div>
+      <div class="co-inner">
+        <ul class="tick-list">
+          <li>Form validation: JavaScript validation for predictions form, search input sanitization</li>
+          <li>Error handling: try/catch blocks for storage ops, fallback UI states</li>
+          <li>API integration: Fetch external news articles, handle CORS with proper headers</li>
+          <li>ES6 modules: Modular JS architecture with separate files for functionality</li>
+          <li>SEO optimization: Meta tags (description, keywords, viewport), semantic HTML</li>
+          <li>Performance: Lazy image loading, Bootstrap CDN, optimized CSS/JS loading</li>
+          <li>Accessibility: ARIA labels, alt attributes, skip links, keyboard navigation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="card card-conclusion row-full">
+    <div class="section-label">Conclusion & Future Scope</div>
+    <div class="conclusion-inner">
+      <div class="conclusion-text">
+        <p>This project comprehensively covers all five course outcomes through a real, production-grade application combining <strong>semantic HTML, responsive CSS layouts, JavaScript interactivity, DOM manipulation, form handling, localStorage persistence,</strong> and <strong>accessibility standards</strong>. It demonstrates professional web development practices including responsive design, theme management, event-driven architecture, and user-centric features. Future enhancements include <strong>backend API integration with Node.js/Express, real-time data updates via WebSockets, user authentication, advanced data analytics, AI-powered race predictions,</strong> and <strong>mobile PWA deployment.</strong></p>
+      </div>
+      <div class="conclusion-icon">🏆</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-tags">
+      <div class="ftag red">🏎️ F1 Dashboard</div>
+      <div class="ftag orange">⚡ Real-Time Data</div>
+      <div class="ftag blue">✔ All 5 COs Covered</div>
+      <div class="ftag" style="background:linear-gradient(135deg,#1565C0,#42A5F5);">📱 Mobile Responsive</div>
+    </div>
+    <div class="student-info">
+      <div class="name">Name: Karingula Srinivas Kaustav</div>
+      <div class="roll">Roll No: 2520030617</div>
+      <div class="roll">Cluster: 4</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

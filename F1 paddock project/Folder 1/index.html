@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Formula 1 Paddock Information System Dashboard">
+    <meta name="keywords" content="F1, Formula 1, Dashboard, Telemetry, Racing, Motorsport">
+    <meta name="author" content="F1 Paddock Dash">
+    <title>F1 Paddock Information System</title>
+
+    <!-- Favicon simulation -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏎️</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Racing+Sans+One&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Bootstrap utilities only as requested -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-utilities.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="app-header">
+        <div class="header-container d-flex justify-content-between align-items-center">
+            <div class="brand">
+                <span class="f1-logo red-accents" aria-hidden="true">F1</span>
+                <h1>Paddock System</h1>
+            </div>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul class="d-flex m-0 p-0">
+                    <li><a href="#dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#telemetry">Live Telemetry</a></li>
+                    <li><a href="#standings">Standings</a></li>
+                    <li><a href="#predictions">Predictions</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-controls d-flex align-items-center gap-3">
+                <form id="driverSearchForm" class="search-form" aria-label="Search Drivers">
+                    <input type="search" id="driverSearchInput" placeholder="Search driver..."
+                        aria-label="Search for a driver" required>
+                    <button type="submit" aria-label="Submit search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                        </svg>
+                    </button>
+                </form>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                    🌓
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="panel-layout">
+        <!-- Dashboard Top Banner -->
+        <section class="race-banner panel">
+            <div class="banner-content d-flex justify-content-between">
+                <div class="race-info">
+                    <span class="race-label">Up Next</span>
+                    <h2 id="nextRaceName">Loading Race...</h2>
+                    <p id="nextRaceCircuit" class="text-muted">Loading Circuit...</p>
+                </div>
+                <div class="countdown-timer d-flex gap-3">
+                    <div class="time-block">
+                        <span id="countdownDays" class="time-val">00</span>
+                        <span class="time-label">Days</span>
+                    </div>
+                    <div class="time-block">
+                        <span id="countdownHours" class="time-val">00</span>
+                        <span class="time-label">Hrs</span>
+                    </div>
+                    <div class="time-block">
+                        <span id="countdownMins" class="time-val">00</span>
+                        <span class="time-label">Min</span>
+                    </div>
+                    <div class="time-block">
+                        <span id="countdownSecs" class="time-val">00</span>
+                        <span class="time-label">Sec</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- Live Telemetry Section -->
+            <section id="telemetry" class="panel telemetry-panel">
+                <header class="panel-header d-flex justify-content-between">
+                    <h3>Live Telemetry Simulation</h3>
+                    <span class="live-indicator"><span class="dot pulse"></span> Live</span>
+                </header>
+                <div class="telemetry-display">
+                    <div class="telemetry-stats d-flex justify-content-between mb-3">
+                        <div class="stat-box flex-fill mx-1">
+                            <span class="stat-label">Fastest Lap</span>
+                            <strong id="fastestLapValue" class="telemetry-green-text">--:--.---</strong>
+                            <span id="fastestLapDriver" class="small-text">---</span>
+                        </div>
+                        <div class="stat-box flex-fill mx-1">
+                            <span class="stat-label">Weather</span>
+                            <strong id="weatherCondition" class="telemetry-blue-text">🌧️ Rainy</strong>
+                            <span id="trackTemp" class="small-text" style="color: #ffeb3b;">Track: 35.5°C</span>
+                        </div>
+                        <div class="stat-box flex-fill mx-1">
+                            <span class="stat-label">Top Speed</span>
+                            <strong id="speedTrapValue" class="telemetry-purple-text">-- km/h</strong>
+                            <span id="speedTrapDriver" class="small-text">---</span>
+                        </div>
+                    </div>
+
+                    <div class="lap-graph-header d-flex text-muted text-small justify-content-between px-2 mb-1">
+                        <span>DRIVER</span>
+                        <span style="flex:1; text-align: center;">SECTORS</span>
+                        <span style="width: 50px; text-align: right;">S1</span>
+                        <span style="width: 50px; text-align: right;">S2</span>
+                        <span style="width: 50px; text-align: right;">S3</span>
+                    </div>
+
+                    <div class="lap-graph" id="telemetryGraph">
+                        <!-- Populated by JS -->
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Driver Championship Table -->
+            <section id="standings" class="panel standings-panel">
+                <header class="panel-header">
+                    <h3>Driver Championship</h3>
+                </header>
+                <div class="table-container">
+                    <table id="standingsTable" class="f1-table" aria-label="Driver Championship Standings">
+                        <thead>
+                            <tr>
+                                <th scope="col">Pos</th>
+                                <th scope="col">Driver</th>
+                                <th scope="col">Team</th>
+                                <th scope="col">Tyre</th>
+                                <th scope="col">PTS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standingsBody">
+                            <!-- Populated by JS -->
+                            <tr class="loading-row">
+                                <td colspan="4">Loading data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Latest News Section -->
+            <section id="latest-news" class="panel news-panel">
+                <header class="panel-header">
+                    <h3>Latest F1 News</h3>
+                </header>
+                <div class="news-grid">
+                    <!-- Article 1 -->
+                    <a href="https://www.the-race.com/formula-1/f1-manufacturers-set-for-crunch-meeting-over-engine-loophole-controversy/"
+                        target="_blank" class="news-card">
+                        <div class="news-image-container">
+                            <img src="images/engine_loophole.png" alt="F1 Engine controversy" loading="lazy">
+                            <span class="news-category">Technical</span>
+                        </div>
+                        <div class="news-content">
+                            <h4>FIA calls meeting with F1 manufacturers over loophole controversy</h4>
+                            <p>Formula 1’s manufacturers are to meet with the FIA to discuss the ongoing controversy
+                                over engine compression rules.</p>
+                        </div>
+                    </a>
+
+                    <!-- Article 2 -->
+                    <a href="https://www.thedrive.com/news/4pgp-is-an-earnest-imperfect-love-letter-to-90s-f1-games"
+                        target="_blank" class="news-card">
+                        <div class="news-image-container">
+                            <img src="images/retro_f1_game.png" alt="Retro F1 Game" loading="lazy">
+                            <span class="news-category">Gaming</span>
+                        </div>
+                        <div class="news-content">
+                            <h4>4PGP Is an Earnest Love Letter to '90s F1 Games</h4>
+                            <p>Fans of '90s Formula 1 and arcade racing games should like what they find in this
+                                throwback indie racer.</p>
+                        </div>
+                    </a>
+
+                    <!-- Article 3 -->
+                    <a href="https://www.formula1.com/en/latest/article/mclaren-unveil-major-upgrades-for-european-leg.html"
+                        target="_blank" class="news-card">
+                        <div class="news-image-container">
+                            <img src="images/ferrari_f1.png" alt="McLaren Upgrades" loading="lazy">
+                            <span class="news-category">Technical</span>
+                        </div>
+                        <div class="news-content">
+                            <h4>McLaren UNVEIL Major Upgrades For European Leg</h4>
+                            <p>McLaren announces a brand new floor and sidepod design to challenge for the championship.
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Article 4 -->
+                    <a href="https://www.the-race.com/formula-1/ferrari-drivers-handled-criticism-better-than-it-deserved/"
+                        target="_blank" class="news-card">
+                        <div class="news-image-container">
+                            <img src="images/ferrari_f1.png" alt="Ferrari drivers" loading="lazy">
+                            <span class="news-category">Paddock</span>
+                        </div>
+                        <div class="news-content">
+                            <h4>Ferrari's drivers handled criticism better than Elkann deserved</h4>
+                            <p>Ferrari's F1 drivers have handled criticism from president John Elkann better than he
+                                deserved...</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Interactive Driver Cards -->
+            <section id="driver-highlights" class="panel driver-cards-panel">
+                <header class="panel-header">
+                    <h3>Featured Drivers</h3>
+                </header>
+                <div id="driverCardsContainer" class="driver-cards-grid d-flex gap-3">
+                    <!-- Populated by JS -->
+                    <div class="loading-spinner"></div>
+                </div>
+            </section>
+
+            <!-- Live Circuit Map -->
+            <section id="circuit-map" class="panel circuit-panel">
+                <header class="panel-header d-flex justify-content-between">
+                    <h3>Azerbaijan GP Circuit - Live Tracker</h3>
+                    <span class="live-indicator"><span class="dot pulse"></span> Live</span>
+                </header>
+                <div class="circuit-container">
+                    <!-- SVG of Baku Circuit -->
+                    <svg id="bakuSvg" viewBox="0 0 800 600"
+                        style="width: 100%; height: auto; background-color: var(--carbon-black); border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+                        <!-- Circuit Outline -->
+                        <path id="circuitPath"
+                            d="M 600,500 L 750,500 Q 770,500 770,480 L 770,200 Q 770,180 750,180 L 500,180 Q 480,180 480,200 L 480,250 Q 480,270 460,270 L 400,270 Q 380,270 380,250 L 380,120 Q 380,100 360,100 L 300,100 Q 280,100 280,120 L 280,300 Q 280,320 260,320 L 200,320 Q 180,320 180,340 L 180,480 Q 180,500 200,500 Z"
+                            fill="none" stroke="#555" stroke-width="12" stroke-linejoin="round"
+                            stroke-linecap="round" />
+                        <path
+                            d="M 600,500 L 750,500 Q 770,500 770,480 L 770,200 Q 770,180 750,180 L 500,180 Q 480,180 480,200 L 480,250 Q 480,270 460,270 L 400,270 Q 380,270 380,250 L 380,120 Q 380,100 360,100 L 300,100 Q 280,100 280,120 L 280,300 Q 280,320 260,320 L 200,320 Q 180,320 180,340 L 180,480 Q 180,500 200,500 Z"
+                            fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+                            stroke-dasharray="10 10" style="opacity: 0.3;" />
+                        <!-- Start/Finish Line -->
+                        <line x1="660" y1="490" x2="660" y2="510" stroke="#fff" stroke-width="4" />
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Predictions Form / Interactive Widgets -->
+            <aside id="predictions" class="panel form-panel">
+                <header class="panel-header">
+                    <h3>Season Predictions</h3>
+                </header>
+                <form id="predictionForm" class="f1-form" novalidate>
+                    <div class="form-group mb-3">
+                        <label for="predictWinner">WDC Prediction</label>
+                        <select id="predictWinner" class="form-control" required>
+                            <option value="">Select a driver...</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Tyre Strategy</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="strategy" value="soft" required>
+                                <span>Soft (1 Stop)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="strategy" value="medium">
+                                <span>Medium (2 Stop)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="predictSafetyCar">Safety Cars Expected</label>
+                        <input type="number" id="predictSafetyCar" class="form-control" min="0" max="5" value="1"
+                            required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="predictRain" name="rain">
+                            <span>Rain Expected</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Submit Prediction</button>
+                    <div id="predictionResult" class="form-feedback mt-2 hidden"></div>
+                </form>
+            </aside>
+
+            <!-- Video Gallery Section -->
+            <section id="video-gallery" class="panel video-panel">
+                <header class="panel-header d-flex justify-content-between align-items-center">
+                    <h3>Historic & Technical Highlights</h3>
+                    <a href="https://www.youtube.com/@Formula1" target="_blank" class="btn btn-secondary btn-sm"
+                        style="font-size: 0.8rem; padding: 5px 10px;">More on YouTube</a>
+                </header>
+                <div class="video-grid">
+                    <div class="media-container mb-3">
+                        <div class="ratio ratio-16x9">
+                            <iframe id="highlightVideo1" src="https://www.youtube.com/embed/MJyo3mQbmiI"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="media-caption mt-2 text-center">
+                            <h4>2021 Abu Dhabi Grand Prix - The Final Lap</h4>
+                        </div>
+                    </div>
+                    <div class="media-container mb-3">
+                        <div class="ratio ratio-16x9">
+                            <iframe id="highlightVideo2" src="https://www.youtube.com/embed/OEY3Q43aE_c"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="media-caption mt-2 text-center">
+                            <h4>Drive to Survive - Official Trailer</h4>
+                        </div>
+                    </div>
+                    <div class="media-container mb-3">
+                        <div class="ratio ratio-16x9">
+                            <iframe id="highlightVideo3" src="https://www.youtube.com/embed/rL2J682aN24"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="media-caption mt-2 text-center">
+                            <h4>The Evolution of F1 Pit Stops</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Paddock Image Gallery Section -->
+            <section id="paddock-gallery" class="panel gallery-panel mt-4 mb-4" style="grid-column: span 12;">
+                <header class="panel-header d-flex justify-content-between align-items-center">
+                    <h3>Paddock Insights & Perspectives</h3>
+                    <a href="https://www.f1.com" target="_blank" class="btn btn-secondary btn-sm"
+                        style="font-size: 0.8rem; padding: 5px 10px;">Official F1.com</a>
+                </header>
+                <div class="image-masonry">
+                    <div class="gallery-item">
+                        <img src="images/f1_steering_wheel.png" alt="High-tech Formula 1 steering wheel close-up"
+                            loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Cockpit Tech</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/f1_pitstop_action.png" alt="Cinematic F1 pitstop at night" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>2.4s Pitstop - Night Race</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/f1_crowd_night.png" alt="Massive F1 crowd at vivid night race" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Grandstand Atmosphere</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer with Newsletter -->
+    <footer class="app-footer panel mt-4 d-flex justify-content-between align-items-center">
+        <div class="footer-info">
+            <p>&copy; 2026 F1 Paddock System Dashboard Simulation.</p>
+        </div>
+
+        <div class="newsletter-subscription">
+            <form id="newsletterForm" class="d-flex gap-2">
+                <label for="emailInput" class="visually-hidden">Subscribe to Newsletter</label>
+                <input type="email" id="emailInput" class="form-control" placeholder="Enter email for updates" required>
+                <button type="submit" class="btn btn-secondary">Subscribe</button>
+            </form>
+        </div>
+    </footer>
+
+    <!-- Modules Loading -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

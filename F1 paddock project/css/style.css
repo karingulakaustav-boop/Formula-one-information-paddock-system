@@ -1,0 +1,1012 @@
+/* =========================================================================
+   SCSS-STYLE MODULAR ARCHITECTURE (COMPILED TO CSS)
+   Project: F1 Paddock Information System
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. ABSTRACTS (Variables & Custom Properties)
+   ------------------------------------------------------------------------- */
+:root {
+    /* Base Colors */
+    --f1-red: #E10600;
+    --f1-red-dark: #b80500;
+    --carbon-black: #15151e;
+    --carbon-dark: #0f0f15;
+    --carbon-light: #1f1f2e;
+    --telemetry-green: #00d2be;
+    /* Mercedes/Telemetry style */
+    --telemetry-blue: #007bff;
+    --telemetry-purple: #b138ff;
+    /* Fastest sector */
+    --sector-purple: #b138ff;
+    --sector-green: #00d2be;
+    --sector-yellow: #ffeb3b;
+
+    /* Typography */
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Racing Sans One', display;
+
+    /* Variables Theme - Dark Mode (Default) */
+    --bg-color: var(--carbon-black);
+    --panel-bg: var(--carbon-light);
+    --text-color: #ffffff;
+    --text-muted: #949498;
+    --border-color: #38383f;
+    --input-bg: #2a2a35;
+
+    /* Layout Constants */
+    --border-radius: 8px;
+    --transition-speed: 0.3s;
+}
+
+/* Light Theme Switching */
+[data-theme="light"] {
+    --bg-color: #f4f4f5;
+    --panel-bg: #ffffff;
+    --text-color: #15151e;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --input-bg: #f8f9fa;
+}
+
+
+/* -------------------------------------------------------------------------
+   2. BASE
+   ------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(225, 6, 0, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(0, 210, 190, 0.1), transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z' fill='%23191919' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--f1-red);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Accessibility classes */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--f1-red);
+    color: white;
+    padding: 8px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+
+/* -------------------------------------------------------------------------
+   3. LAYOUT (Grid & Flexbox)
+   ------------------------------------------------------------------------- */
+.app-header {
+    background-color: var(--carbon-dark);
+    padding: 1rem 2rem;
+    border-bottom: 4px solid var(--f1-red);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.main-nav ul {
+    gap: 2rem;
+}
+
+.main-nav a.active {
+    color: var(--f1-red);
+    border-bottom: 2px solid var(--f1-red);
+    padding-bottom: 5px;
+}
+
+.panel-layout {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-gap: 1.5rem;
+    grid-auto-flow: dense;
+}
+
+/* Panel Sizing */
+.race-banner {
+    grid-column: span 12;
+}
+
+.telemetry-panel {
+    grid-column: span 8;
+}
+
+.standings-panel {
+    grid-column: span 4;
+}
+
+.driver-cards-panel {
+    grid-column: span 12;
+}
+
+.circuit-panel {
+    grid-column: span 12;
+}
+
+.media-panel {
+    grid-column: span 6;
+}
+
+.form-panel {
+    grid-column: span 6;
+}
+
+.news-panel {
+    grid-column: span 12;
+}
+
+.app-footer {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+}
+
+/* -------------------------------------------------------------------------
+   4. COMPONENTS
+   ------------------------------------------------------------------------- */
+/* Panels (Cards) */
+.panel {
+    background-color: rgba(31, 31, 46, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+.panel:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    border-color: rgba(225, 6, 0, 0.3);
+}
+
+.panel-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Brand Logo */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.f1-logo {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--f1-red);
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1;
+}
+
+/* Race Banner & Countdown */
+.race-label {
+    background: var(--f1-red);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.time-block {
+    background: var(--carbon-dark);
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    min-width: 80px;
+    border: 1px solid var(--border-color);
+}
+
+.time-val {
+    display: block;
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    color: var(--f1-red);
+    line-height: 1;
+}
+
+.time-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Driver Cards */
+.driver-cards-grid {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    /* Hide scrollbar for clean look */
+    scrollbar-width: none;
+}
+
+.driver-cards-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.driver-card {
+    min-width: 250px;
+    background: linear-gradient(135deg, var(--carbon-light) 0%, var(--carbon-dark) 100%);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--f1-red);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.driver-card-bg {
+    position: absolute;
+    right: -30px;
+    bottom: 0px;
+    width: 200px;
+    height: 90%;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    opacity: 0.9;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%);
+}
+
+.driver-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.driver-card .driver-number {
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 6rem;
+    font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.05);
+    line-height: 1;
+    z-index: 1;
+}
+
+.driver-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.driver-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.driver-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.driver-team {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Forms & Inputs */
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    transition: border-color var(--transition-speed);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--f1-red);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+    text-transform: uppercase;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--f1-red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--f1-red-dark);
+}
+
+.btn-secondary {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.btn-secondary:hover {
+    background-color: #4a4a52;
+}
+
+/* Custom Checkbox/Radio */
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-label,
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--f1-red);
+    width: 16px;
+    height: 16px;
+}
+
+/* Search Form */
+.search-form {
+    display: flex;
+    position: relative;
+    margin-right: 15px;
+}
+
+.search-form input {
+    padding: 8px 30px 8px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-color);
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: var(--f1-red);
+}
+
+.search-form button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+/* Theme Button */
+.theme-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+.f1-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.f1-table th,
+.f1-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.f1-table th {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.f1-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.f1-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Podium colors via JS logic injected classes, base setup here */
+.pos-1 {
+    border-left: 3px solid #FFD700;
+}
+
+.pos-2 {
+    border-left: 3px solid #C0C0C0;
+}
+
+.pos-3 {
+    border-left: 3px solid #CD7F32;
+}
+
+
+/* Media Area */
+.media-container video,
+.media-container img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    aspect-ratio: 16/9;
+    object-fit: cover;
+}
+
+/* -------------------------------------------------------------------------
+   5. UTILS & ANIMATIONS
+   ------------------------------------------------------------------------- */
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-small {
+    font-size: 0.85rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.mt-2 {
+    margin-top: 0.5rem;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-3 {
+    gap: 1rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.telemetry-green-text {
+    color: var(--telemetry-green);
+    font-family: monospace;
+    font-size: 1.2rem;
+}
+
+/* Live Pulse Indicator */
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--f1-red);
+    font-weight: bold;
+}
+
+.dot {
+    height: 8px;
+    width: 8px;
+    background-color: var(--f1-red);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.pulse {
+    animation: pulse-animation 1.5s infinite;
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(225, 6, 0, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(225, 6, 0, 0);
+    }
+}
+
+/* Spinner Loader */
+.loading-spinner {
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top: 3px solid var(--f1-red);
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Tyres */
+.tyre-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: #000;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.tyre-soft {
+    background-color: var(--f1-red);
+    color: white;
+    border: 1px solid var(--f1-red);
+}
+
+.tyre-medium {
+    background-color: #FFD12E;
+    border: 1px solid #FFD12E;
+}
+
+.tyre-hard {
+    background-color: #FFFFFF;
+    border: 2px solid #555;
+}
+
+.tyre-inter {
+    background-color: var(--telemetry-green);
+    border: 1px solid var(--telemetry-green);
+}
+
+.tyre-wet {
+    background-color: var(--telemetry-blue);
+    color: white;
+    border: 1px solid var(--telemetry-blue);
+}
+
+/* Sector Grid */
+.driver-telemetry-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.driver-tel-name {
+    width: 45px;
+    font-size: 0.85rem;
+    font-family: monospace;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.sectors-container {
+    display: flex;
+    flex: 1;
+}
+
+.sector-box {
+    height: 12px;
+    background: var(--carbon-dark);
+    margin-right: 4px;
+    border-radius: 2px;
+    flex: 1;
+    transition: background-color var(--transition-speed);
+}
+
+.sector-purple {
+    background: var(--sector-purple);
+}
+
+.sector-green {
+    background: var(--sector-green);
+}
+
+.sector-yellow {
+    background: var(--sector-yellow);
+}
+
+/* Telemetry Graph Component */
+.telemetry-display {
+    background: var(--carbon-black);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.graph-track {
+    height: 8px;
+    background: var(--carbon-dark);
+    margin-bottom: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.graph-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease-out;
+    /* Smooth transition for interval updates */
+}
+
+.red-bg {
+    background: var(--f1-red);
+}
+
+.blue-bg {
+    background: var(--telemetry-blue);
+}
+
+/* Podium transition class (added by JS) */
+.podium-enter {
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* News Section Styles */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.news-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    border-color: var(--f1-red);
+}
+
+.news-image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    /* 16:9 Aspect Ratio */
+    overflow: hidden;
+}
+
+.news-image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-image-container img {
+    transform: scale(1.08);
+}
+
+.news-category {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--f1-red);
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.news-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.news-content h4 {
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.news-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+/* Video Gallery Styles */
+.video-panel {
+    grid-column: span 12;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.video-grid .media-container {
+    background: var(--carbon-black);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-grid .media-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(225, 6, 0, 0.2);
+    border-color: rgba(225, 6, 0, 0.5);
+}
+
+.video-grid h4 {
+    font-size: 1rem;
+    margin-bottom: 0;
+    color: var(--text-color);
+}
+
+/* Image Masonry Gallery Styles */
+.gallery-panel {
+    border-top: 4px solid var(--telemetry-green);
+}
+
+.image-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-auto-rows: 250px;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: 20px 15px 15px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-overlay span {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-left: 3px solid var(--f1-red);
+    padding-left: 10px;
+}
+
+.telemetry-purple-text {
+    color: var(--telemetry-purple);
+    font-family: monospace;
+    font-size: 1.2rem;
+}
+
+/* -------------------------------------------------------------------------
+   6. MEDIA QUERIES (Responsive)
+   ------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .telemetry-panel {
+        grid-column: span 12;
+    }
+
+    .standings-panel {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-nav ul {
+        margin-top: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .banner-content {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .driver-cards-panel,
+    .media-panel,
+    .form-panel {
+        grid-column: span 12;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
